@@ -1,0 +1,25 @@
+/* Hero: foto kiri, teks tengah, foto kanan. Muat PALING AKHIR di <head> */
+html body.dashboard-layout .main-wrapper section.hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 16px;
+    padding: 40px 24px;
+}
+html body.dashboard-layout section.hero .hero-art-kiri  { grid-column: 1; grid-row: 1; }
+html body.dashboard-layout section.hero .hero-copy      { grid-column: 2; grid-row: 1; text-align: center; }
+html body.dashboard-layout section.hero .hero-art-kanan { grid-column: 3; grid-row: 1; }
+
+html body.dashboard-layout section.hero .hero-copy h1 { font-size: clamp(32px, 3.6vw, 54px); }
+html body.dashboard-layout section.hero .hero-copy .hero-desc { margin-left: auto; margin-right: auto; }
+
+html body.dashboard-layout section.hero .hero-art { height: 380px; }
+html body.dashboard-layout section.hero .hero-card { width: 100%; max-width: 250px; height: 360px; }
+html body.dashboard-layout section.hero .hero-art-kiri .float-tag { display: none; }
+
+@media (max-width: 900px) {
+    html body.dashboard-layout .main-wrapper section.hero { grid-template-columns: 1fr; }
+    html body.dashboard-layout section.hero .hero-art-kiri  { display: none; }
+    html body.dashboard-layout section.hero .hero-copy      { grid-column: 1; grid-row: 1; }
+    html body.dashboard-layout section.hero .hero-art-kanan { grid-column: 1; grid-row: 2; }
+}

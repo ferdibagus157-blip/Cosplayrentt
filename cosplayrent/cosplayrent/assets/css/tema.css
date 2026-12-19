@@ -1,0 +1,125 @@
+/* Tombol ganti tema */
+.tombol-tema {
+    position: fixed; right: 20px; bottom: 20px; z-index: 100;
+    width: 48px; height: 48px; border: 0; border-radius: 50%;
+    font-size: 22px; cursor: pointer; background: #6c63d9; color: #fff;
+    box-shadow: 0 8px 20px rgba(43, 35, 88, 0.35);
+}
+.tombol-tema:hover { transform: scale(1.08); }
+
+/* ===== Tema gelap ===== */
+html[data-theme="dark"] { color-scheme: dark; }
+html[data-theme="dark"] body { background: #12102a; color: #dedaf7; }
+html[data-theme="dark"] body h1,
+html[data-theme="dark"] body h2,
+html[data-theme="dark"] body h3,
+html[data-theme="dark"] body h4,
+html[data-theme="dark"] body strong,
+html[data-theme="dark"] body b { color: #f1efff; }
+html[data-theme="dark"] body p,
+html[data-theme="dark"] body small,
+html[data-theme="dark"] body label { color: #b7b3dc; }
+html[data-theme="dark"] body a { color: #a79fff; }
+html[data-theme="dark"] body .button.primary,
+html[data-theme="dark"] body .button.small,
+html[data-theme="dark"] body .button.tiny { color: #fff; }
+
+/* Formulir */
+html[data-theme="dark"] body input,
+html[data-theme="dark"] body select,
+html[data-theme="dark"] body textarea {
+    background: #12102a; color: #fff; border-color: #2e2a55;
+}
+
+/* Halaman dengan sidebar */
+html[data-theme="dark"] body.dashboard-layout { background: #12102a; }
+html[data-theme="dark"] body.dashboard-layout .sidebar { background: #181432; border-right-color: #2e2a55; }
+html[data-theme="dark"] body.dashboard-layout .sidebar .sidebar-logo { color: #fff; }
+html[data-theme="dark"] body.dashboard-layout .sidebar .sidebar-link { color: #c9c5f0; }
+html[data-theme="dark"] body.dashboard-layout .sidebar .sidebar-link:hover,
+html[data-theme="dark"] body.dashboard-layout .sidebar .sidebar-link.active { background: #2a2552; color: #fff; }
+html[data-theme="dark"] body.dashboard-layout .main-wrapper .dashboard-topbar { background: #181432; border-bottom-color: #2e2a55; }
+html[data-theme="dark"] body.dashboard-layout .dashboard-topbar .profile-button { background: #2a2552; color: #fff; }
+
+/* Katalog */
+html[data-theme="dark"] body.dashboard-layout .costume-card {
+    background: #1c1838; border: 1px solid #2e2a55; box-shadow: none;
+}
+html[data-theme="dark"] body.dashboard-layout .costume-card .costume-info { background: #1c1838; }
+html[data-theme="dark"] body.dashboard-layout .costume-card .costume-image { background: #2a2552; }
+html[data-theme="dark"] body .cari-input { background: #1c1838; color: #fff; border-color: #2e2a55; }
+html[data-theme="dark"] body .cari-chip { background: #1c1838; color: #c9c5f0; border-color: #2e2a55; }
+html[data-theme="dark"] body .cari-chip.aktif { background: #6c63d9; border-color: #6c63d9; color: #fff; }
+html[data-theme="dark"] body .cari-kosong { background: #1c1838; border-color: #2e2a55; }
+
+/* Cara menyewa */
+html[data-theme="dark"] body.dashboard-layout .main-wrapper .how-section {
+    background: linear-gradient(180deg, #181432 0%, #12102a 100%);
+}
+html[data-theme="dark"] body.dashboard-layout .how-section .steps .step {
+    background: #1c1838; border-color: #2e2a55; box-shadow: none;
+}
+html[data-theme="dark"] body.dashboard-layout .how-section .steps .step p { color: #b7b3dc; }
+
+/* Tabel (Penyewaan, Pembayaran, Admin) */
+html[data-theme="dark"] body .tabel-wrap,
+html[data-theme="dark"] body .table-wrap,
+html[data-theme="dark"] body .stat-card,
+html[data-theme="dark"] body .form-bayar { background: #1c1838; border-color: #2e2a55; }
+html[data-theme="dark"] body table th { background: #2a2552; color: #fff; }
+html[data-theme="dark"] body table td { color: #dedaf7; border-bottom-color: #2e2a55; }
+
+/* Form sewa dan halaman admin */
+html[data-theme="dark"] body .navbar { background: #181432; border-color: #2e2a55; }
+html[data-theme="dark"] body .booking-form,
+html[data-theme="dark"] body .selected-costume { background: #1c1838; border-color: #2e2a55; }
+
+/* ===== Layar kecil: menu samping jadi geser ===== */
+.tombol-menu, .tirai-menu { display: none; }
+@media (max-width: 800px) {
+    html body.dashboard-layout .sidebar {
+        position: fixed; top: 0; bottom: 0; left: 0; width: 260px; z-index: 200;
+        transform: translateX(-100%); transition: transform .25s;
+    }
+    html body.dashboard-layout .sidebar.terbuka { transform: translateX(0); }
+    .tombol-menu {
+        display: block; position: fixed; top: 12px; left: 12px; z-index: 150;
+        width: 44px; height: 44px; border: 0; border-radius: 12px;
+        background: #6c63d9; color: #fff; font-size: 22px; cursor: pointer;
+    }
+    .tirai-menu.terbuka {
+        display: block; position: fixed; inset: 0; z-index: 190; background: rgba(0, 0, 0, .45);
+    }
+    html body.dashboard-layout .main-wrapper .dashboard-topbar { padding-left: 70px; }
+    html body.dashboard-layout .main-wrapper .hero { margin: 12px; padding: 24px; min-height: 0; }
+    html body.dashboard-layout .main-wrapper .hero .hero-art { height: 360px; }
+    html body.dashboard-layout .hero .hero-card { width: 240px; height: 340px; }
+    html body.dashboard-layout .catalog { grid-template-columns: 1fr 1fr; }
+    .tabel-wrap, .table-wrap { margin: 12px !important; }
+}
+@media (max-width: 520px) {
+    html body.dashboard-layout .catalog { grid-template-columns: 1fr; }
+}
+
+/* Halaman Kelola kostum */
+html[data-theme="dark"] body .kk-form,
+html[data-theme="dark"] body .kk-tabel { background: #1c1838; border: 1px solid #2e2a55; }
+html[data-theme="dark"] body .kk-tabel th { background: #2a2552; color: #fff; }
+
+/* Kotak tujuan pembayaran */
+html[data-theme="dark"] body .tujuan { background: #2a2552; color: #e8e6ff; }
+html[data-theme="dark"] body .tujuan b { color: #fff; }
+
+/* Kotak konfirmasi */
+.kf-tirai { position: fixed; inset: 0; z-index: 500; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(10, 8, 30, .6); }
+.kf-kotak { width: 100%; max-width: 380px; padding: 28px 26px 22px; border-radius: 22px; background: #fff; color: #2b2358; text-align: center; box-shadow: 0 24px 60px rgba(0, 0, 0, .35); }
+.kf-kotak h3 { margin: 0 0 8px; font-size: 20px; color: #2b2358; }
+.kf-kotak p { margin: 0 0 22px; color: #6f6a8f; line-height: 1.6; }
+.kf-baris { display: flex; gap: 10px; justify-content: center; }
+.kf-baris button { flex: 1; padding: 11px 16px; border: 0; border-radius: 999px; font-size: 15px; cursor: pointer; }
+.kf-batal { background: #eeecfc; color: #2b2358; }
+.kf-ya { background: #d64545; color: #fff; }
+html[data-theme="dark"] .kf-kotak { background: #1c1838; color: #f1efff; }
+html[data-theme="dark"] .kf-kotak h3 { color: #fff; }
+html[data-theme="dark"] .kf-kotak p { color: #b7b3dc; }
+html[data-theme="dark"] .kf-batal { background: #2a2552; color: #fff; }
